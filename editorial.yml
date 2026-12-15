@@ -1,0 +1,171 @@
+newspaper:
+  title: The Morning Edition
+  timezone: America/Denver
+editorial_policy:
+  advertisements: false
+  sponsored_content: false
+  hard_news: false
+  distressing_content: false
+  repeat_articles: false
+  video_only: false
+  offline_first: true
+  complete_articles: true
+departments:
+- name: The Good Table
+  days:
+  - sat
+  interests:
+  - Restaurant reviews
+  - Denver dining
+  - Food culture
+  sources:
+  - name: '5280'
+    feed: https://5280.com/feed/
+  - name: Eater Denver
+    feed: https://denver.eater.com/rss/index.xml
+  - name: New Denizen
+    feed: https://newdenizen.com/feed/
+  - name: Saveur
+    feed: https://www.saveur.com/feed/
+- name: The Garden Gate
+  days:
+  - sat
+  interests:
+  - Gardening
+  - Seasonal planting
+  - Garden design
+  sources: []
+- name: Books & Pictures
+  days:
+  - thu
+  interests:
+  - New books
+  - New movies
+  - Reviews
+  sources:
+  - name: Book Riot
+    feed: https://bookriot.com/feed/
+  - name: IndieWire
+    feed: https://www.indiewire.com/feed/rss/
+  - name: The Hollywood Reporter
+    feed: https://www.hollywoodreporter.com/feed/rss/
+- name: Paper & Ink
+  days:
+  - sun
+  interests:
+  - Stationery
+  - Pens
+  - Paper
+  - Journaling
+  sources: []
+- name: The Librarian's Desk
+  days:
+  - mon
+  interests:
+  - School librarianship
+  - Literacy
+  - Library programming
+  - Colorado libraries
+  sources:
+  - name: Knowledge Quest
+    feed: https://knowledgequest.aasl.org/feed/
+  - name: American Libraries
+    feed: https://americanlibrariesmagazine.org/feed/
+  - name: Colorado Virtual Library
+    feed: https://www.coloradovirtuallibrary.org/feed/
+  - name: Reading Rockets
+    feed: https://www.readingrockets.org/rss.xml
+  - name: Colorin Colorado
+    feed: https://www.colorincolorado.org/feeds/ellnews.xml
+- name: Around Town
+  days:
+  - fri
+  interests:
+  - Denver events
+  - Exhibitions
+  - Local experiences
+  sources:
+  - name: 303 Magazine
+    feed: https://303magazine.com/feed/
+  - name: Mile High on the Cheap
+    feed: https://www.milehighonthecheap.com/feed/
+  - name: SCFD
+    feed: https://scfd.org/feed/
+- name: The Culture Club
+  days:
+  - sun
+  interests:
+  - Celebrity culture
+  - Black culture
+  - Arts and entertainment
+  sources:
+  - name: Vanity Fair
+    feed: https://www.vanityfair.com/feed/rss
+  - name: GQ
+    feed: https://www.gq.com/feed/rss
+  - name: Interview Magazine
+    feed: https://www.interviewmagazine.com/feed
+  - name: Pitchfork
+    feed: https://pitchfork.com/feed/rss
+  - name: NPR Music
+    feed: https://feeds.npr.org/1039/rss.xml
+  - name: NPR Culture
+    feed: https://feeds.npr.org/1008/rss.xml
+  - name: Rolling Stone
+    feed: https://www.rollingstone.com/feed/rss/
+- name: The Sidelines
+  days:
+  - wed
+  interests:
+  - Sports personalities
+  - Sports gossip
+  - Athlete stories
+  sources:
+  - name: Defector
+    feed: https://defector.com/feed
+- name: The Curious Reader
+  days:
+  - tue
+  interests:
+  - Intellectual curiosity
+  - Narrative nonfiction
+  - Niche cultural history
+  - Science and philosophy
+  sources:
+  - name: JSTOR Daily
+    feed: https://daily.jstor.org/feed/
+  - name: Aeon
+    feed: https://aeon.co/feed.rss
+  - name: The Public Domain Review
+    feed: https://publicdomainreview.org/rss.xml
+  - name: Psyche
+    feed: https://psyche.co/feed.rss
+- name: The Tech Corner
+  days:
+  - wed
+  interests:
+  - Personal AI
+  - Personal technology
+  - Self-hosting
+  - Home automation
+  sources:
+  - name: The Verge
+    feed: https://www.theverge.com/rss/index.xml
+  - name: Home Assistant Blog
+    feed: https://www.home-assistant.io/atom.xml
+  - name: Hugging Face Blog
+    feed: https://huggingface.co/blog/feed.xml
+  - name: 404 Media
+    feed: https://www.404media.co/rss/
+  - name: Raspberry Pi Blog
+    feed: https://www.raspberrypi.com/news/feed/
+reading_budget:
+  words_per_minute: 230
+  daily_minutes:
+    mon: 30
+    tue: 30
+    wed: 40
+    thu: 30
+    fri: 30
+    sat: 60
+    sun: 60

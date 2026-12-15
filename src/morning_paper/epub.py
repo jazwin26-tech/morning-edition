@@ -121,20 +121,68 @@ def _page(title: str, file_name: str, body: str, css: epub.EpubItem) -> epub.Epu
     return page
 
 
-def build(ed: Edition, out_path: Path, font_dir: str | None = None) -> Path:
+def build(
+    ed: Edition,
+    out_path: Path,
+    font_dir: str | None = None,
+    *,
+    featured_artwork: list[str] | None = None
+) -> Path:
     book = epub.EpubBook()
     book.set_identifier(f"urn:uuid:{uuid.uuid4()}")
     title = f"{ed.title}: {ed.date:%a %-d %b %Y}"
     book.set_title(title)
     book.set_language("en")
     book.add_author(ed.title)
-    book.set_cover("cover.jpg", cover_image(ed, font_dir), create_page=True)
+    featured_art_id = None
+
+    try:
+        from .artwork import illustrated_cover, select_artwork
+
+        image_path, metadata = select_artwork(ed)
+        cover = illustrated_cover(ed)
+        featured_art_id = image_path.parent.name
+
+    except Exception as error:
+        print(f"Artwork unavailable: {error}")
+        cover = cover_image(ed, font_dir)
+
+    book.set_cover("cover.jpg", cover, create_page=True)
 
     css = epub.EpubItem(uid="style", file_name="style.css", media_type="text/css", content=CSS)
     book.add_item(css)
 
     spine: list = ["cover"]
     toc: list = []
+
+    # Calculate edition reading statistics.
+    from math import ceil
+
+    articles = [
+        item
+        for section in ed.sections
+        for item in section.items
+    ]
+
+    total_words = sum(
+        item.words
+        for item in articles
+        if item.full and item.body_html
+    )
+
+    try:
+        from .reading_budget import ReadingBudget
+        speed = ReadingBudget(ed.date).words_per_minute
+    except Exception:
+        speed = 230
+
+    reading_minutes = ceil(total_words / speed)
+
+    edition_stats = (
+        f"{len(ed.sections)} departments · "
+        f"{len(articles)} articles · "
+        f"{reading_minutes} min read"
+    )
 
     # Front page: masthead, contents, widgets.
     contents = "".join(
@@ -147,6 +195,7 @@ def build(ed: Edition, out_path: Path, font_dir: str | None = None) -> Path:
         "front.xhtml",
         f'<div class="masthead"><h1>{esc(ed.title)}</h1>'
         f'<p class="tagline">{esc(ed.tagline)}</p><p>{ed.date:%A %-d %B %Y}</p></div>'
+        f'<p style="text-align:center; font-size:0.85em;">{esc(edition_stats)}</p>'
         f'{widgets}<h2 id="contents">In this edition</h2><ul>{contents}</ul>',
         css,
     )
@@ -201,4 +250,8 @@ def build(ed: Edition, out_path: Path, font_dir: str | None = None) -> Path:
     book.spine = spine
     out_path.parent.mkdir(parents=True, exist_ok=True)
     epub.write_epub(str(out_path), book)
+
+    if featured_artwork is not None and featured_art_id:
+        featured_artwork.append(featured_art_id)
+
     return out_path

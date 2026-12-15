@@ -5,3 +5,22 @@ __pycache__/
 paper.yml
 *.epub
 data/
+
+# Intentional Home - local development
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Temporary backups
+*.bak
+*.backup.yml
+*.pre-*.yml
+paper.*.yml
+
+# Digital artwork collection and previews
+assets/covers/acquisitions/
+cover-preview.jpg
+
+# Superseded experiments
+experiments/*_v1.py
