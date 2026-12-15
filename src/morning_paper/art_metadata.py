@@ -1,3 +1,6 @@
+from morning_paper.art_rights import normalize_rights, rights_label
+
+
 def normalize_artwork(metadata):
 
     name = metadata.get("artistDisplayName") or "Unknown artist"
@@ -59,7 +62,8 @@ def normalize_artwork(metadata):
         "context": context,
         "institution": metadata.get("institution")
             or metadata.get("repository") or "",
-        "public_domain": metadata.get("isPublicDomain") is True,
+        "rights": normalize_rights(metadata),
+        "rights_label": rights_label(metadata),
         "source_url": metadata.get("objectURL") or "",
         "credit_line": metadata.get("creditLine") or ""
     }

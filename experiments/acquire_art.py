@@ -1,3 +1,5 @@
+from morning_paper.art_rights import publication_eligible
+
 import requests
 import json
 import time
@@ -31,7 +33,7 @@ for object_id in OBJECT_IDS:
         response.raise_for_status()
         art = response.json()
 
-        if not art.get("isPublicDomain"):
+        if not publication_eligible(art):
             print(f"Skipped {object_id}: rights restriction")
             continue
 

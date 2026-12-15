@@ -5,6 +5,7 @@ import tempfile
 import requests
 
 from pathlib import Path
+from morning_paper.art_rights import publication_eligible
 from datetime import datetime, timezone
 from PIL import Image
 
@@ -14,7 +15,7 @@ COLLECTION = ROOT / "assets/covers/acquisitions"
 
 def acquire_artwork(provider, raw, metadata):
 
-    if metadata.get("isPublicDomain") is not True:
+    if not publication_eligible(metadata):
         raise ValueError("Artwork rights not approved")
 
     image_url = metadata.get("primaryImage")

@@ -1,6 +1,7 @@
 import json
 
 from pathlib import Path
+from morning_paper.art_rights import publication_eligible
 
 ROOT = Path(__file__).resolve().parents[2]
 COLLECTION = ROOT / "assets/covers/acquisitions"
@@ -38,7 +39,7 @@ def synchronize_catalog():
             metadata_path.read_text(encoding="utf-8")
         )
 
-        if metadata.get("isPublicDomain") is not True:
+        if not publication_eligible(metadata):
             continue
 
         art_id = folder.name

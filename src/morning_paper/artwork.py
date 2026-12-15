@@ -1,3 +1,5 @@
+from morning_paper.art_rights import publication_eligible
+
 import io
 import json
 import logging
@@ -49,7 +51,7 @@ def select_artwork(ed):
             metadata_path.read_text(encoding="utf-8")
         )
 
-        if metadata.get("isPublicDomain") is not True:
+        if not publication_eligible(metadata):
             continue
 
         eligible.append((entry, image_path, metadata))
@@ -150,8 +152,8 @@ def illustrated_cover(ed):
 
     institution = art["institution"]
 
-    if art["public_domain"]:
-        institution += " | Public Domain"
+    if art["rights_label"]:
+        institution += " | " + art["rights_label"]
 
     caption = [
         (art["title"], 36, True),
