@@ -1,0 +1,58 @@
+publication:
+  new_artworks_per_week: 4
+  personal_artworks_per_week: 3
+  fallback_to_existing: true
+  weekly_rotation:
+    monday: personal
+    tuesday: discovery
+    wednesday: discovery
+    thursday: personal
+    friday: discovery
+    saturday: discovery
+    sunday: personal
+discovery:
+  require_collection_review: false
+  exclude_previously_declined: true
+  exclude_previously_acquired: true
+  providers:
+  - met
+  - cleveland
+  - loc
+  eligible_rights:
+  - public_domain
+  - cc0
+  require_downloadable_image: true
+  manual_rights_review: false
+collections:
+  everyday_life:
+    name: The Art of Everyday Life
+    search_terms:
+    - everyday life
+    - domestic interiors
+    - reading
+    - gardens
+    - paper cutouts
+    - mid-century illustration
+  modernist_archive:
+    name: The Modernist Archive
+    search_terms:
+    - Harlem Renaissance
+    - modernism
+    - engraving
+    - printmaking
+    - woodcut
+  eclectic_intellectual:
+    name: The Eclectic Intellectual
+    search_terms:
+    - book illustration
+    - decorative arts
+    - botanical illustration
+    - collage
+    - cultural history
+    - works on paper
+personal_collection:
+  selection: manual
+  rights_screening: before_display
+  allow_selection_from_discoveries: true
+  allow_independent_browsing: true
+  required_weekly_selections: 0

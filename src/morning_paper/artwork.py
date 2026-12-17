@@ -30,21 +30,28 @@ def get_font(size, bold=False):
     return ImageFont.load_default(size=size)
 
 
-def select_artwork(ed):
+def load_eligible_artwork():
+    """Load eligible artwork from the permanent collection."""
+
     registry_path = ROOT / "data/art/registry.json"
-    history_path = ROOT / "data/art/publication_history.json"
 
-    registry = json.loads(registry_path.read_text(encoding="utf-8"))
-    history = json.loads(history_path.read_text(encoding="utf-8"))
+    if not registry_path.exists():
+        return []
 
-    edition_date = ed.date.strftime("%Y-%m-%d")
+    registry = json.loads(
+        registry_path.read_text(encoding="utf-8")
+    )
+
     eligible = []
 
     for entry in registry:
         image_path = ROOT / entry["image"]
         metadata_path = ROOT / entry["metadata"]
 
-        if not image_path.is_file() or not metadata_path.is_file():
+        if not image_path.is_file():
+            continue
+
+        if not metadata_path.is_file():
             continue
 
         metadata = json.loads(
@@ -54,34 +61,77 @@ def select_artwork(ed):
         if not publication_eligible(metadata):
             continue
 
-        eligible.append((entry, image_path, metadata))
-
-    if not eligible:
-        raise ValueError("No eligible artwork available")
-
-    existing = history.get(edition_date)
-
-    for entry, image_path, metadata in eligible:
-        if entry["id"] == existing:
-            return image_path, metadata
-
-    def priority(candidate):
-        art_id = candidate[0]["id"]
-
-        dates = [
-            date for date, featured_id in history.items()
-            if featured_id == art_id
-        ]
-
-        return (
-            len(dates),
-            max(dates, default=""),
-            art_id
+        eligible.append(
+            (entry, image_path, metadata)
         )
 
-    eligible.sort(key=priority)
+    return eligible
 
-    entry, image_path, metadata = eligible[0]
+
+def select_artwork(ed):
+    """Select artwork according to publication policy."""
+
+    from morning_paper.art_discovery import load_policy
+    from morning_paper.art_rotation import publication_mode
+    from morning_paper.cover_selection import choose_local_artwork
+    from morning_paper.cover_discovery import discover_cover
+
+    policy = load_policy()
+
+    history_path = ROOT / "data/art/publication_history.json"
+
+    history = json.loads(
+        history_path.read_text(encoding="utf-8")
+    ) if history_path.exists() else {}
+
+    edition_date = ed.date.strftime("%Y-%m-%d")
+    mode = publication_mode(edition_date, policy=policy)
+
+    candidates = load_eligible_artwork()
+
+    selected = choose_local_artwork(
+        candidates,
+        history,
+        edition_date,
+        mode,
+        allow_fallback=False,
+    )
+
+    if selected is None and mode == "discovery":
+        discover_cover(edition_date, policy)
+
+        candidates = load_eligible_artwork()
+
+        selected = choose_local_artwork(
+            candidates,
+            history,
+            edition_date,
+            mode,
+            allow_fallback=False,
+        )
+
+    if selected is None:
+        selected = choose_local_artwork(
+            candidates,
+            history,
+            edition_date,
+            mode,
+            allow_fallback=policy["publication"].get(
+                "fallback_to_existing", False
+            ),
+        )
+
+    if selected is None:
+        raise ValueError("No eligible artwork available")
+
+    entry, image_path, metadata = selected
+
+    log.info(
+        "Selected artwork %s for %s (%s)",
+        entry["id"],
+        edition_date,
+        mode,
+    )
 
     return image_path, metadata
 
@@ -108,11 +158,13 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
-def illustrated_cover(ed):
+def illustrated_cover(ed, *, selection=None):
 
     from .art_metadata import normalize_artwork
 
-    image_path, metadata = select_artwork(ed)
+    image_path, metadata = (
+        select_artwork(ed) if selection is None else selection
+    )
     art = normalize_artwork(metadata)
 
     W, H = 1236, 1648

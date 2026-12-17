@@ -19,6 +19,9 @@ def fetch_artwork(object_id):
     return response.json()["data"]
 
 
+from morning_paper.art_rights import normalize_rights
+
+
 def adapt_artwork(raw):
 
     creators = raw.get("creators") or []
@@ -45,7 +48,7 @@ def adapt_artwork(raw):
         None
     )
 
-    return {
+    metadata = {
         "objectID": raw["id"],
         "provider": "cleveland",
         "title": raw.get("title"),
@@ -79,3 +82,29 @@ def adapt_artwork(raw):
             for person in creators
         ]
     }
+
+    metadata["rights"] = normalize_rights(metadata)
+    return metadata
+
+
+def search_artworks(query, limit=5):
+    """Return candidate artwork identifiers."""
+
+    response = requests.get(
+        "https://openaccess-api.clevelandart.org/api/artworks/",
+        params={
+            "q": query,
+            "has_image": 1,
+            "cc0": 1,
+            "limit": limit,
+        },
+        timeout=30,
+    )
+
+    response.raise_for_status()
+
+    return [
+        str(record["id"])
+        for record in response.json().get("data", [])
+        if record.get("id") is not None
+    ]

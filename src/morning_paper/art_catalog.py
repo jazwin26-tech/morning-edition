@@ -1,6 +1,9 @@
+"""Maintain the artwork publication catalog."""
+
 import json
 
 from pathlib import Path
+
 from morning_paper.art_rights import publication_eligible
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -9,20 +12,20 @@ REGISTRY = ROOT / "data/art/registry.json"
 
 
 def synchronize_catalog():
-
     existing = json.loads(
         REGISTRY.read_text(encoding="utf-8")
     ) if REGISTRY.exists() else []
 
-    catalog = {
+    previous = {
         entry["id"]: entry
         for entry in existing
     }
 
+    catalog = {}
     added = 0
+    updated = 0
 
     for folder in sorted(COLLECTION.iterdir()):
-
         if not folder.is_dir() or folder.name.startswith("."):
             continue
 
@@ -43,9 +46,7 @@ def synchronize_catalog():
             continue
 
         art_id = folder.name
-
-        if art_id in catalog:
-            continue
+        old = previous.get(art_id, {})
 
         catalog[art_id] = {
             "id": art_id,
@@ -59,13 +60,26 @@ def synchronize_catalog():
             "collection": metadata.get(
                 "collection", "unclassified"
             ),
-            "times_featured": 0,
-            "last_featured": None
+            "personal_collection": (
+                metadata.get("personal_collection") is True
+            ),
+            "personal_selected_at": metadata.get(
+                "personal_selected_at"
+            ),
+            "personal_rating": metadata.get(
+                "personal_rating"
+            ),
+            "acquisition_method": metadata.get(
+                "acquisition_method"
+            ),
+            "times_featured": old.get("times_featured", 0),
+            "last_featured": old.get("last_featured"),
         }
 
-        added += 1
-
-        print(f"Cataloged: {metadata.get('title')}")
+        if art_id not in previous:
+            added += 1
+        elif catalog[art_id] != old:
+            updated += 1
 
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
 
@@ -75,16 +89,14 @@ def synchronize_catalog():
         json.dumps(
             list(catalog.values()),
             indent=2,
-            ensure_ascii=False
+            ensure_ascii=False,
         ) + "\n",
-        encoding="utf-8"
+        encoding="utf-8",
     )
 
     temporary.replace(REGISTRY)
 
-    print(f"\nNew records: {added}")
+    print(f"New records: {added}")
+    print(f"Updated records: {updated}")
+    print(f"Excluded records: {len(previous.keys() - catalog.keys())}")
     print(f"Total catalog records: {len(catalog)}")
-
-
-if __name__ == "__main__":
-    synchronize_catalog()

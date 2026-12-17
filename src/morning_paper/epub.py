@@ -140,7 +140,9 @@ def build(
         from .artwork import illustrated_cover, select_artwork
 
         image_path, metadata = select_artwork(ed)
-        cover = illustrated_cover(ed)
+        cover = illustrated_cover(
+            ed, selection=(image_path, metadata)
+        )
         featured_art_id = image_path.parent.name
 
     except Exception as error:

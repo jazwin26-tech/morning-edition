@@ -5,7 +5,17 @@ import tempfile
 import requests
 
 from pathlib import Path
-from morning_paper.art_rights import publication_eligible
+import re
+
+from morning_paper.art_rights import (
+    publication_eligible,
+    normalize_rights,
+)
+
+from morning_paper.art_review import (
+    get_review,
+    acquisition_eligible,
+)
 from datetime import datetime, timezone
 from PIL import Image
 
@@ -13,7 +23,64 @@ ROOT = Path(__file__).resolve().parents[2]
 COLLECTION = ROOT / "assets/covers/acquisitions"
 
 
-def acquire_artwork(provider, raw, metadata):
+def acquire_artwork(
+    provider,
+    raw,
+    metadata,
+    *,
+    acquisition_method="manual",
+):
+    if acquisition_method not in (
+        "manual",
+        "automatic_discovery",
+    ):
+        raise ValueError("Invalid acquisition method")
+
+
+    art_id = f"{provider}_{metadata['objectID']}"
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", art_id):
+        raise ValueError("Invalid artwork identifier")
+
+    if metadata.get("provider", provider) != provider:
+        raise ValueError("Artwork provider mismatch")
+
+    review = get_review(art_id)
+    rights = normalize_rights(metadata)
+
+    if review is not None:
+        if not acquisition_eligible(review):
+            raise ValueError(
+                "Artwork collection or rights review not approved"
+            )
+
+        reviewed_metadata = review["metadata"]
+
+        if (
+            reviewed_metadata.get("provider") != provider
+            or reviewed_metadata.get("objectID")
+            != metadata.get("objectID")
+        ):
+            raise ValueError("Reviewed artwork identity mismatch")
+
+        reviewed_rights = normalize_rights(reviewed_metadata)
+
+        for field in ("status", "statement", "source"):
+            if rights[field] != reviewed_rights[field]:
+                raise ValueError(
+                    "Artwork rights changed; further review required"
+                )
+
+        if metadata.get("primaryImage") != reviewed_metadata.get("primaryImage"):
+            raise ValueError(
+                "Artwork image changed; further review required"
+            )
+
+        metadata = dict(metadata)
+        metadata["rights"] = reviewed_rights
+
+    elif rights["status"] == "no_known_restrictions":
+        raise ValueError("Persistent manual review required")
 
     if not publication_eligible(metadata):
         raise ValueError("Artwork rights not approved")
@@ -22,8 +89,6 @@ def acquire_artwork(provider, raw, metadata):
 
     if not image_url:
         raise ValueError("No downloadable image")
-
-    art_id = f"{provider}_{metadata['objectID']}"
 
     COLLECTION.mkdir(parents=True, exist_ok=True)
 
@@ -53,7 +118,10 @@ def acquire_artwork(provider, raw, metadata):
         "acquisition_date": datetime.now(
             timezone.utc
         ).isoformat(),
-        "personal_rating": "love",
+        "personal_rating": None,
+        "personal_collection": False,
+        "personal_selected_at": None,
+        "acquisition_method": acquisition_method,
         "collection": "unclassified"
     })
 
