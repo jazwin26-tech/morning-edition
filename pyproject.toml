@@ -28,6 +28,7 @@ test = ["pytest>=8"]
 
 [project.scripts]
 morning-paper = "morning_paper.cli:main"
+morning-edition = "morning_paper.edition_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

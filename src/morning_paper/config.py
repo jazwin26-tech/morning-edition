@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-import yaml
+from .config_yaml import load_yaml
 
 _VAR = re.compile(r"\$\{([A-Z0-9_]+)\}")
 
@@ -94,7 +94,7 @@ def find_config(explicit: str | None) -> Path:
 
 
 def load(path: str | Path) -> dict[str, Any]:
-    raw = yaml.safe_load(Path(path).read_text()) or {}
+    raw = load_yaml(path) or {}
     cfg = _merge(DEFAULTS, _expand(raw))
     sections = []
     for s in cfg["sections"]:

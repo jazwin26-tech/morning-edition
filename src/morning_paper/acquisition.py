@@ -19,7 +19,9 @@ from morning_paper.art_review import (
 from datetime import datetime, timezone
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import storage_root
+
+ROOT = storage_root()
 COLLECTION = ROOT / "assets/covers/acquisitions"
 
 

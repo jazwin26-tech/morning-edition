@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 log = logging.getLogger(__name__)
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import storage_root
+
+ROOT = storage_root()
 COLLECTION = ROOT / "assets/covers/acquisitions"
 
 

@@ -8,7 +8,9 @@ from pathlib import Path
 
 from morning_paper.art_rights import normalize_rights
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import storage_root
+
+ROOT = storage_root()
 QUEUE = ROOT / "data/art/review_queue"
 
 

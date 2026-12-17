@@ -1,88 +1,979 @@
-"The Good Table":
-  5280: https://www.5280.com/
-  Eater Denver: https://denver.eater.com/
-  Westword Food & Drink: https://www.westword.com/restaurants
-  New Denizen: https://www.newdenizen.com/
-  Serious Eats: https://www.seriouseats.com/
-  Gastro Obscura: https://www.atlasobscura.com/gastro
-  Saveur: https://www.saveur.com/
-
-"The Garden Gate":
-  CSU Extension: https://extension.colostate.edu/
-  Denver Botanic Gardens: https://www.botanicgardens.org/
-  Gardening Know How: https://www.gardeningknowhow.com/
-  A Way to Garden: https://awaytogarden.com/
-  The Micro Gardener: https://themicrogardener.com/
-  Garden Betty: https://www.gardenbetty.com/
-
-"Books & Pictures":
-  Literary Hub: https://lithub.com/
-  Book Riot: https://bookriot.com/
-  Kirkus Reviews: https://www.kirkusreviews.com/
-  Publishers Weekly: https://www.publishersweekly.com/
-  RogerEbert.com: https://www.rogerebert.com/
-  IndieWire: https://www.indiewire.com/
-  The Hollywood Reporter: https://www.hollywoodreporter.com/
-
-"Paper & Ink":
-  Bungu: https://bungu.store/
-  The Well-Appointed Desk: https://www.wellappointeddesk.com/
-  JetPens Blog: https://www.jetpens.com/blog
-  The Gentleman Stationer: https://www.gentlemanstationer.com/
-  The Paper Mind: https://thepapermind.com/
-  Notebook Stories: https://notebookstories.com/
-  The Analog Office: https://www.analogoffice.net/
-
-"The Librarian's Desk":
-  School Library Journal: https://www.slj.com/
-  Knowledge Quest: https://knowledgequest.aasl.org/
-  American Libraries: https://americanlibrariesmagazine.org/
-  Colorado Virtual Library: https://www.coloradovirtuallibrary.org/
-  Edutopia: https://www.edutopia.org/
-  The Horn Book: https://www.hbook.com/
-  Booklist: https://www.booklistonline.com/
-  Reading Rockets: https://www.readingrockets.org/
-  Colorin Colorado: https://www.colorincolorado.org/
-
-"Around Town":
-  Denverite: https://denverite.com/
-  303 Magazine: https://303magazine.com/
-  Westword Arts & Culture: https://www.westword.com/arts
-  VISIT DENVER: https://www.denver.org/
-  Mile High on the Cheap: https://www.milehighonthecheap.com/
-  Denver Public Library: https://www.denverlibrary.org/
-  Denver Art Museum: https://www.denverartmuseum.org/
-  SCFD: https://scfd.org/
-
-"The Culture Club":
-  Vanity Fair: https://www.vanityfair.com/
-  Vulture: https://www.vulture.com/
-  The Atlantic: https://www.theatlantic.com/
-  GQ: https://www.gq.com/
-  Interview Magazine: https://www.interviewmagazine.com/
-  The Ringer: https://www.theringer.com/
-  Pitchfork: https://pitchfork.com/
-  Okayplayer: https://www.okayplayer.com/
-  Wax Poetics: https://www.waxpoetics.com/
-  NPR Music: https://www.npr.org/music/
-  NPR Culture: https://www.npr.org/sections/arts/
-  Rolling Stone: https://www.rollingstone.com/
-
-"The Sidelines":
-  The Ringer: https://www.theringer.com/
-  Defector: https://defector.com/
-  Andscape: https://andscape.com/
-
-"The Curious Reader":
-  JSTOR Daily: https://daily.jstor.org/
-  Aeon: https://aeon.co/
-  The Public Domain Review: https://publicdomainreview.org/
-  Psyche: https://psyche.co/
-  The Atlantic: https://www.theatlantic.com/
-
-"The Tech Corner":
-  The Verge: https://www.theverge.com/
-  Home Assistant Blog: https://www.home-assistant.io/blog/
-  Hugging Face Blog: https://huggingface.co/blog
-  404 Media: https://www.404media.co/
-  Raspberry Pi Blog: https://www.raspberrypi.com/news/
+schema_version: 2
+publications:
+  303_magazine:
+    name: 303 Magazine
+    website: https://303magazine.com/
+    feeds:
+    - id: feed_01
+      url: https://303magazine.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  404_media:
+    name: 404 Media
+    website: https://www.404media.co/
+    feeds:
+    - id: feed_01
+      url: https://www.404media.co/rss/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  '5280':
+    name: '5280'
+    website: https://www.5280.com/
+    feeds:
+    - id: feed_01
+      url: https://5280.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  a_way_to_garden:
+    name: A Way to Garden
+    website: https://awaytogarden.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  aeon:
+    name: Aeon
+    website: https://aeon.co/
+    feeds:
+    - id: feed_01
+      url: https://aeon.co/feed.rss
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  american_libraries:
+    name: American Libraries
+    website: https://americanlibrariesmagazine.org/
+    feeds:
+    - id: feed_01
+      url: https://americanlibrariesmagazine.org/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  andscape:
+    name: Andscape
+    website: https://andscape.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  book_riot:
+    name: Book Riot
+    website: https://bookriot.com/
+    feeds:
+    - id: feed_01
+      url: https://bookriot.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  booklist:
+    name: Booklist
+    website: https://www.booklistonline.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  bungu:
+    name: Bungu
+    website: https://bungu.store/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  colorado_virtual_library:
+    name: Colorado Virtual Library
+    website: https://www.coloradovirtuallibrary.org/
+    feeds:
+    - id: feed_01
+      url: https://www.coloradovirtuallibrary.org/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  colorin_colorado:
+    name: Colorin Colorado
+    website: https://www.colorincolorado.org/
+    feeds:
+    - id: feed_01
+      url: https://www.colorincolorado.org/feeds/ellnews.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  csu_extension:
+    name: CSU Extension
+    website: https://extension.colostate.edu/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  defector:
+    name: Defector
+    website: https://defector.com/
+    feeds:
+    - id: feed_01
+      url: https://defector.com/feed
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  denver_art_museum:
+    name: Denver Art Museum
+    website: https://www.denverartmuseum.org/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  denver_botanic_gardens:
+    name: Denver Botanic Gardens
+    website: https://www.botanicgardens.org/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  denver_public_library:
+    name: Denver Public Library
+    website: https://www.denverlibrary.org/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  denverite:
+    name: Denverite
+    website: https://denverite.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  eater_denver:
+    name: Eater Denver
+    website: https://denver.eater.com/
+    feeds:
+    - id: feed_01
+      url: https://denver.eater.com/rss/index.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  edutopia:
+    name: Edutopia
+    website: https://www.edutopia.org/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  garden_betty:
+    name: Garden Betty
+    website: https://www.gardenbetty.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  gardening_know_how:
+    name: Gardening Know How
+    website: https://www.gardeningknowhow.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  gastro_obscura:
+    name: Gastro Obscura
+    website: https://www.atlasobscura.com/gastro
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  gq:
+    name: GQ
+    website: https://www.gq.com/
+    feeds:
+    - id: feed_01
+      url: https://www.gq.com/feed/rss
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  home_assistant_blog:
+    name: Home Assistant Blog
+    website: https://www.home-assistant.io/blog/
+    feeds:
+    - id: feed_01
+      url: https://www.home-assistant.io/atom.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  hugging_face_blog:
+    name: Hugging Face Blog
+    website: https://huggingface.co/blog
+    feeds:
+    - id: feed_01
+      url: https://huggingface.co/blog/feed.xml
+      status: inactive
+    status: excluded
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion:
+      reason: User preference
+      excluded_at: null
+      excluded_by: Jazmyn
+    notes: null
+  indiewire:
+    name: IndieWire
+    website: https://www.indiewire.com/
+    feeds:
+    - id: feed_01
+      url: https://www.indiewire.com/feed/rss/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  interview_magazine:
+    name: Interview Magazine
+    website: https://www.interviewmagazine.com/
+    feeds:
+    - id: feed_01
+      url: https://www.interviewmagazine.com/feed
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  jetpens_blog:
+    name: JetPens Blog
+    website: https://www.jetpens.com/blog
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  jstor_daily:
+    name: JSTOR Daily
+    website: https://daily.jstor.org/
+    feeds:
+    - id: feed_01
+      url: https://daily.jstor.org/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  kirkus_reviews:
+    name: Kirkus Reviews
+    website: https://www.kirkusreviews.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  knowledge_quest:
+    name: Knowledge Quest
+    website: https://knowledgequest.aasl.org/
+    feeds:
+    - id: feed_01
+      url: https://knowledgequest.aasl.org/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  literary_hub:
+    name: Literary Hub
+    website: https://lithub.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  mile_high_on_the_cheap:
+    name: Mile High on the Cheap
+    website: https://www.milehighonthecheap.com/
+    feeds:
+    - id: feed_01
+      url: https://www.milehighonthecheap.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  new_denizen:
+    name: New Denizen
+    website: https://www.newdenizen.com/
+    feeds:
+    - id: feed_01
+      url: https://newdenizen.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  notebook_stories:
+    name: Notebook Stories
+    website: https://notebookstories.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  npr_culture:
+    name: NPR Culture
+    website: https://www.npr.org/sections/arts/
+    feeds:
+    - id: feed_01
+      url: https://feeds.npr.org/1008/rss.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  npr_music:
+    name: NPR Music
+    website: https://www.npr.org/music/
+    feeds:
+    - id: feed_01
+      url: https://feeds.npr.org/1039/rss.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  okayplayer:
+    name: Okayplayer
+    website: https://www.okayplayer.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  pitchfork:
+    name: Pitchfork
+    website: https://pitchfork.com/
+    feeds:
+    - id: feed_01
+      url: https://pitchfork.com/feed/rss
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  psyche:
+    name: Psyche
+    website: https://psyche.co/
+    feeds:
+    - id: feed_01
+      url: https://psyche.co/feed.rss
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  publishers_weekly:
+    name: Publishers Weekly
+    website: https://www.publishersweekly.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  raspberry_pi_blog:
+    name: Raspberry Pi Blog
+    website: https://www.raspberrypi.com/news/
+    feeds:
+    - id: feed_01
+      url: https://www.raspberrypi.com/news/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  reading_rockets:
+    name: Reading Rockets
+    website: https://www.readingrockets.org/
+    feeds:
+    - id: feed_01
+      url: https://www.readingrockets.org/rss.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  rogerebert_com:
+    name: RogerEbert.com
+    website: https://www.rogerebert.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  rolling_stone:
+    name: Rolling Stone
+    website: https://www.rollingstone.com/
+    feeds:
+    - id: feed_01
+      url: https://www.rollingstone.com/feed/rss/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  saveur:
+    name: Saveur
+    website: https://www.saveur.com/
+    feeds:
+    - id: feed_01
+      url: https://www.saveur.com/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  scfd:
+    name: SCFD
+    website: https://scfd.org/
+    feeds:
+    - id: feed_01
+      url: https://scfd.org/feed/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  school_library_journal:
+    name: School Library Journal
+    website: https://www.slj.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  serious_eats:
+    name: Serious Eats
+    website: https://www.seriouseats.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_analog_office:
+    name: The Analog Office
+    website: https://www.analogoffice.net/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_atlantic:
+    name: The Atlantic
+    website: https://www.theatlantic.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_gentleman_stationer:
+    name: The Gentleman Stationer
+    website: https://www.gentlemanstationer.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_hollywood_reporter:
+    name: The Hollywood Reporter
+    website: https://www.hollywoodreporter.com/
+    feeds:
+    - id: feed_01
+      url: https://www.hollywoodreporter.com/feed/rss/
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_horn_book:
+    name: The Horn Book
+    website: https://www.hbook.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_micro_gardener:
+    name: The Micro Gardener
+    website: https://themicrogardener.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_paper_mind:
+    name: The Paper Mind
+    website: https://thepapermind.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_public_domain_review:
+    name: The Public Domain Review
+    website: https://publicdomainreview.org/
+    feeds:
+    - id: feed_01
+      url: https://publicdomainreview.org/rss.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_ringer:
+    name: The Ringer
+    website: https://www.theringer.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_verge:
+    name: The Verge
+    website: https://www.theverge.com/
+    feeds:
+    - id: feed_01
+      url: https://www.theverge.com/rss/index.xml
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  the_well_appointed_desk:
+    name: The Well-Appointed Desk
+    website: https://www.wellappointeddesk.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  vanity_fair:
+    name: Vanity Fair
+    website: https://www.vanityfair.com/
+    feeds:
+    - id: feed_01
+      url: https://www.vanityfair.com/feed/rss
+      status: active
+    status: active
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  visit_denver:
+    name: VISIT DENVER
+    website: https://www.denver.org/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  vulture:
+    name: Vulture
+    website: https://www.vulture.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  wax_poetics:
+    name: Wax Poetics
+    website: https://www.waxpoetics.com/
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  westword_arts_and_culture:
+    name: Westword Arts & Culture
+    website: https://www.westword.com/arts
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+  westword_food_and_drink:
+    name: Westword Food & Drink
+    website: https://www.westword.com/restaurants
+    feeds: []
+    status: inactive
+    evaluation:
+      last_checked: null
+      reason: null
+    exclusion: null
+    notes: null
+department_associations:
+- department: The Good Table
+  publication_id: '5280'
+  enabled: true
+- department: The Good Table
+  publication_id: eater_denver
+  enabled: true
+- department: The Good Table
+  publication_id: westword_food_and_drink
+  enabled: false
+- department: The Good Table
+  publication_id: new_denizen
+  enabled: true
+- department: The Good Table
+  publication_id: serious_eats
+  enabled: false
+- department: The Good Table
+  publication_id: gastro_obscura
+  enabled: false
+- department: The Good Table
+  publication_id: saveur
+  enabled: true
+- department: The Garden Gate
+  publication_id: csu_extension
+  enabled: false
+- department: The Garden Gate
+  publication_id: denver_botanic_gardens
+  enabled: false
+- department: The Garden Gate
+  publication_id: gardening_know_how
+  enabled: false
+- department: The Garden Gate
+  publication_id: a_way_to_garden
+  enabled: false
+- department: The Garden Gate
+  publication_id: the_micro_gardener
+  enabled: false
+- department: The Garden Gate
+  publication_id: garden_betty
+  enabled: false
+- department: Books & Pictures
+  publication_id: literary_hub
+  enabled: false
+- department: Books & Pictures
+  publication_id: book_riot
+  enabled: true
+- department: Books & Pictures
+  publication_id: kirkus_reviews
+  enabled: false
+- department: Books & Pictures
+  publication_id: publishers_weekly
+  enabled: false
+- department: Books & Pictures
+  publication_id: rogerebert_com
+  enabled: false
+- department: Books & Pictures
+  publication_id: indiewire
+  enabled: true
+- department: Books & Pictures
+  publication_id: the_hollywood_reporter
+  enabled: true
+- department: Paper & Ink
+  publication_id: bungu
+  enabled: false
+- department: Paper & Ink
+  publication_id: the_well_appointed_desk
+  enabled: false
+- department: Paper & Ink
+  publication_id: jetpens_blog
+  enabled: false
+- department: Paper & Ink
+  publication_id: the_gentleman_stationer
+  enabled: false
+- department: Paper & Ink
+  publication_id: the_paper_mind
+  enabled: false
+- department: Paper & Ink
+  publication_id: notebook_stories
+  enabled: false
+- department: Paper & Ink
+  publication_id: the_analog_office
+  enabled: false
+- department: The Librarian's Desk
+  publication_id: school_library_journal
+  enabled: false
+- department: The Librarian's Desk
+  publication_id: knowledge_quest
+  enabled: true
+- department: The Librarian's Desk
+  publication_id: american_libraries
+  enabled: true
+- department: The Librarian's Desk
+  publication_id: colorado_virtual_library
+  enabled: true
+- department: The Librarian's Desk
+  publication_id: edutopia
+  enabled: false
+- department: The Librarian's Desk
+  publication_id: the_horn_book
+  enabled: false
+- department: The Librarian's Desk
+  publication_id: booklist
+  enabled: false
+- department: The Librarian's Desk
+  publication_id: reading_rockets
+  enabled: true
+- department: The Librarian's Desk
+  publication_id: colorin_colorado
+  enabled: true
+- department: Around Town
+  publication_id: denverite
+  enabled: false
+- department: Around Town
+  publication_id: 303_magazine
+  enabled: true
+- department: Around Town
+  publication_id: westword_arts_and_culture
+  enabled: false
+- department: Around Town
+  publication_id: visit_denver
+  enabled: false
+- department: Around Town
+  publication_id: mile_high_on_the_cheap
+  enabled: true
+- department: Around Town
+  publication_id: denver_public_library
+  enabled: false
+- department: Around Town
+  publication_id: denver_art_museum
+  enabled: false
+- department: Around Town
+  publication_id: scfd
+  enabled: true
+- department: The Culture Club
+  publication_id: vanity_fair
+  enabled: true
+- department: The Culture Club
+  publication_id: vulture
+  enabled: false
+- department: The Culture Club
+  publication_id: the_atlantic
+  enabled: false
+- department: The Culture Club
+  publication_id: gq
+  enabled: true
+- department: The Culture Club
+  publication_id: interview_magazine
+  enabled: true
+- department: The Culture Club
+  publication_id: the_ringer
+  enabled: false
+- department: The Culture Club
+  publication_id: pitchfork
+  enabled: true
+- department: The Culture Club
+  publication_id: okayplayer
+  enabled: false
+- department: The Culture Club
+  publication_id: wax_poetics
+  enabled: false
+- department: The Culture Club
+  publication_id: npr_music
+  enabled: true
+- department: The Culture Club
+  publication_id: npr_culture
+  enabled: true
+- department: The Culture Club
+  publication_id: rolling_stone
+  enabled: true
+- department: The Sidelines
+  publication_id: the_ringer
+  enabled: false
+- department: The Sidelines
+  publication_id: defector
+  enabled: true
+- department: The Sidelines
+  publication_id: andscape
+  enabled: false
+- department: The Curious Reader
+  publication_id: jstor_daily
+  enabled: true
+- department: The Curious Reader
+  publication_id: aeon
+  enabled: true
+- department: The Curious Reader
+  publication_id: the_public_domain_review
+  enabled: true
+- department: The Curious Reader
+  publication_id: psyche
+  enabled: true
+- department: The Curious Reader
+  publication_id: the_atlantic
+  enabled: false
+- department: The Tech Corner
+  publication_id: the_verge
+  enabled: true
+- department: The Tech Corner
+  publication_id: home_assistant_blog
+  enabled: true
+- department: The Tech Corner
+  publication_id: hugging_face_blog
+  enabled: false
+- department: The Tech Corner
+  publication_id: 404_media
+  enabled: true
+- department: The Tech Corner
+  publication_id: raspberry_pi_blog
+  enabled: true

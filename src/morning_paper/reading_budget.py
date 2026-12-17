@@ -1,19 +1,17 @@
 from pathlib import Path
 from math import ceil
 
-import yaml
+from .config_yaml import load_yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import PROJECT_ROOT
+
+ROOT = PROJECT_ROOT
 
 
 class ReadingBudget:
 
     def __init__(self, edition_date):
-        config = yaml.safe_load(
-            (ROOT / "editorial.yml").read_text(
-                encoding="utf-8"
-            )
-        )
+        config = load_yaml(ROOT / "editorial.yml")
 
         policy = config["reading_budget"]
 

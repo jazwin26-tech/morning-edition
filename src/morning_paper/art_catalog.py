@@ -6,7 +6,9 @@ from pathlib import Path
 
 from morning_paper.art_rights import publication_eligible
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import storage_root
+
+ROOT = storage_root()
 COLLECTION = ROOT / "assets/covers/acquisitions"
 REGISTRY = ROOT / "data/art/registry.json"
 

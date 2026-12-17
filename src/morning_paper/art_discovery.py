@@ -2,20 +2,20 @@
 
 from pathlib import Path
 
-import yaml
+from .config_yaml import load_yaml
 
 from morning_paper.art_rights import normalize_rights
 
 
-ROOT = Path(__file__).resolve().parents[2]
+from .storage import PROJECT_ROOT, storage_root
+
+ROOT = storage_root()
 
 
 def load_policy():
-    path = ROOT / "art_editorial.yml"
+    path = PROJECT_ROOT / "art_editorial.yml"
 
-    return yaml.safe_load(
-        path.read_text(encoding="utf-8")
-    )
+    return load_yaml(path)
 
 
 def discovery_eligible(metadata, policy):
